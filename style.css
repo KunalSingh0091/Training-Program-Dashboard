@@ -1,0 +1,487 @@
+/* ==========================================================================
+   CSS Variables & Custom Properties
+   ========================================================================== */
+:root {
+  --bg: #0b0f17;
+  --bg-2: #0e1422;
+  --card: #121a2b;
+  --muted: #9fb0ce;
+  --text: #e8efff;
+  --accent: #ff4d4d;
+  --accent-2: #35e0a1;
+  --gold: #f8d24a;
+  --shadow: rgba(0, 0, 0, .35);
+  --radius: 16px;
+}
+
+/* ==========================================================================
+   Global Reset & Base Styles
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(180deg, var(--bg), #0a1323 40%, var(--bg));
+  color: var(--text);
+  font-family: Poppins, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Arial, sans-serif;
+}
+
+a {
+  color: var(--accent-2);
+  text-decoration: none;
+}
+
+a:hover {
+  opacity: .9;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+.hero {
+  position: relative;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  background: linear-gradient(to bottom, rgba(10, 17, 30, .7), rgba(10, 17, 30, .85)),
+              url('https://source.unsplash.com/1600x900/?athlete,training') center/cover no-repeat;
+}
+
+.hero-inner {
+  padding: 64px 28px 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  font-weight: 700;
+  font-size: .85rem;
+}
+
+.title {
+  margin: .35rem 0 1rem;
+  font-family: "Bebas Neue", Poppins, sans-serif;
+  font-size: clamp(38px, 6vw, 78px);
+  line-height: .95;
+  text-shadow: 0 10px 40px var(--shadow);
+}
+
+.subtitle {
+  color: var(--muted);
+  max-width: 800px;
+  font-size: 1.05rem;
+}
+
+.cta-row {
+  display: flex;
+  gap: 14px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+  background: linear-gradient(135deg, var(--accent), #ff6b6b);
+  color: white;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  box-shadow: 0 10px 30px rgba(255, 77, 77, .25);
+}
+
+.btn.secondary {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, .2);
+  color: var(--text);
+}
+
+/* ==========================================================================
+   Navigation
+   ========================================================================== */
+nav.quick {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+  background: rgba(12, 18, 32, .6);
+  border-bottom: 1px solid rgba(255, 255, 255, .07);
+}
+
+nav.quick .container {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 12px 28px;
+}
+
+nav.quick a {
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+  color: #dfe9ff;
+  border: 1px solid transparent;
+}
+
+nav.quick a:hover {
+  border-color: rgba(255, 255, 255, .25);
+}
+
+.logo {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.logo .flame {
+  font-size: 28px;
+}
+
+/* ==========================================================================
+   Typography & Sections
+   ========================================================================== */
+section {
+  padding: 40px 0;
+}
+
+h2 {
+  font-family: "Bebas Neue", Poppins, sans-serif;
+  letter-spacing: .02em;
+  font-size: clamp(30px, 4vw, 46px);
+  margin: 0 0 14px;
+}
+
+.kicker {
+  color: var(--accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-size: .85rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   Grid System
+   ========================================================================== */
+.grid {
+  display: grid;
+  gap: 18px;
+}
+
+.grid.cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grid.cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 900px) {
+  .grid.cols-3 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .grid.cols-2, .grid.cols-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Cards & Elements
+   ========================================================================== */
+.card {
+  background: linear-gradient(180deg, var(--card), var(--bg-2));
+  border: 1px solid rgba(255, 255, 255, .06);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: 0 10px 30px var(--shadow);
+}
+
+.rule {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.rule .ico {
+  font-size: 22px;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .4));
+}
+
+.badge {
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .08);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: .78rem;
+  white-space: nowrap;
+}
+
+.pill {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .15);
+  color: #dfe9ff;
+  font-size: .8rem;
+}
+
+/* ==========================================================================
+   Timeline
+   ========================================================================== */
+.timeline {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.milestone {
+  position: relative;
+  border-left: 3px solid var(--accent);
+  padding-left: 14px;
+}
+
+@media (max-width: 900px) {
+  .timeline {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .timeline {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Accordion (Details/Summary)
+   ========================================================================== */
+details.day {
+  border: 1px solid rgba(255, 255, 255, .08);
+  background: linear-gradient(180deg, #0c1424, #0b1220);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+details.day + details.day {
+  margin-top: 14px;
+}
+
+details.day summary {
+  list-style: none;
+  padding: 16px 18px;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+}
+
+details.day[open] summary {
+  background: linear-gradient(180deg, #121c30, #0f1728);
+}
+
+details.day summary::-webkit-details-marker {
+  display: none;
+}
+
+.day-title {
+  font-size: 1.05rem;
+}
+
+/* ==========================================================================
+   Daily Sessions List
+   ========================================================================== */
+.sessions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 16px;
+}
+
+@media (max-width: 820px) {
+  .sessions {
+    grid-template-columns: 1fr;
+  }
+}
+
+.session .head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.exercise-list {
+  display: grid;
+  gap: 10px;
+}
+
+.exercise {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: rgba(255, 255, 255, .03);
+  border: 1px solid rgba(255, 255, 255, .06);
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+
+.exercise a {
+  color: #fff;
+}
+
+.exercise small {
+  color: var(--muted);
+}
+
+.finisher {
+  border-left: 4px solid var(--accent-2);
+}
+
+.finisher h4 {
+  margin: .2rem 0 .6rem;
+}
+
+/* ==========================================================================
+   Exercise Library
+   ========================================================================== */
+.photo-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 950px) {
+  .photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .photo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.exercise-library .exercise-card {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 16px;
+  align-items: stretch;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .08);
+  background: linear-gradient(180deg, #0e1627, #0a1323);
+}
+
+.exercise-library .exercise-card img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.exercise-library .exercise-card .text {
+  padding: 14px;
+}
+
+.exercise-library h4 {
+  margin: .15rem 0 .35rem;
+}
+
+.tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: .25rem 0 .5rem;
+}
+
+ul.cues {
+  margin: .1rem 0 0 1rem;
+  padding: 0;
+}
+
+ul.cues li {
+  margin: .18rem 0;
+}
+
+/* ==========================================================================
+   Utilities & Extras
+   ========================================================================== */
+.credits {
+  color: #8aa0c4;
+  font-size: .85rem;
+}
+
+.tip {
+  background: rgba(53, 224, 161, .08);
+  border: 1px solid rgba(53, 224, 161, .25);
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+
+.warn {
+  background: rgba(255, 77, 77, .08);
+  border: 1px solid rgba(255, 77, 77, .25);
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+
+.foot {
+  color: #a9b9d8;
+  font-size: .9rem;
+}
+
+.highlight {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.spacer {
+  height: 10px;
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  .pulse {
+    animation: pulse 2.4s infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: .6;
+    }
+  }
+}
